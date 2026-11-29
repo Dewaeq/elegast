@@ -5,12 +5,12 @@
     export let repo: RepoModel;
 
     const updatedDate = repo.updated.toLocaleDateString(
-        new Intl.Locale("nl-BE")
+        new Intl.Locale("nl-BE"),
     );
 
     const getReadme = async () => {
         const res = await fetch(
-            `https://raw.githubusercontent.com/dewaeq/${repo.name}/${repo.defaultBranch}/README.md`
+            `https://raw.githubusercontent.com/dewaeq/${repo.name}/${repo.defaultBranch}/README.md`,
         );
         const data = await res.text();
 
@@ -28,7 +28,7 @@
                 headers: {
                     Authorization: "token " + import.meta.env.VITE_AUTH_TOKEN,
                 },
-            }
+            },
         );
 
         if (!res.ok) {
@@ -113,6 +113,12 @@
         padding: 0 1rem;
         margin: 1rem;
         background-color: #f9f9f9;
+        border: 1px solid #e5e7eb;
+    }
+
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
     }
 
     .readme-btn {
