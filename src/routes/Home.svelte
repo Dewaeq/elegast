@@ -25,13 +25,16 @@
 </script>
 
 <header>
-    <h1>Projects:</h1>
+    <h1>
+    Welcome to my personal kingdom of unfinished projects
+    </h1>
 </header>
 
 <main>
     {#await promise}
         <h1>Loading</h1>
     {:then data}
+        <h3> {data.length} public repositories </h3>
         {#each data as repo}
             <Repo {repo} />
         {/each}
