@@ -3,7 +3,7 @@
     import { RepoModel } from "../models/RepoModel";
 
     const getRepos = async () => {
-        const res = await fetch("https://api.github.com/users/dewaeq/repos", {
+        const res = await fetch("https://api.github.com/users/dewaeq/repos?per_page=100", {
             per_page: 100,
             headers: {
                 Authorization: "token " + import.meta.env.VITE_AUTH_TOKEN,
